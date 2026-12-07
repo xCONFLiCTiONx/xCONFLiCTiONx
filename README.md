@@ -62,7 +62,7 @@ Import-Certificate -FilePath "$env:TEMP\xCONFLiCTiONx.cer" -CertStoreLocation "C
   <tr>
     <td align="center" width="380">
       <a href="https://xconflictionx.cc/videos/?project=xprivacyguard" target="_blank">
-        <img src="https://i.ytimg.com/vi/heFbevJgb30/maxresdefault.jpg" width="350" alt="▶ Watch xPrivacyGuard on xconflictionx.cc"/>
+        <img src="https://i.ytimg.com/vi/2dq1PIUUpqU/maxresdefault.jpg" width="350" alt="▶ Watch xPrivacyGuard on xconflictionx.cc"/>
       </a>
       <br/><br/>
       <strong>▶ xPrivacyGuard</strong><br/>
