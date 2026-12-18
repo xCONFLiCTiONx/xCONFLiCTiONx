@@ -104,7 +104,7 @@ Install only the SDKs and toolchains required by the projects you intend to buil
 
 Example checks in PowerShell:
 
-\`\`\`powershell
+```powershell
 clear
 git --version
 pwsh --version
@@ -113,7 +113,7 @@ go version
 dotnet --info
 adb version
 java -version
-\`\`\`
+```
 
 Some commands will be unavailable if you haven't installed the corresponding tool. That is expected; install what your projects need.
 
@@ -209,7 +209,7 @@ For a dedicated Linux machine, start with a supported Ubuntu Server installation
 
 Initial Ubuntu setup example:
 
-\`\`\`bash
+```bash
 sudo apt update
 sudo apt full-upgrade -y
 sudo apt install -y git curl ca-certificates openssh-server ufw python3
@@ -222,7 +222,7 @@ sudo ufw allow from <YOUR_LAN_CIDR> to any port 22 proto tcp
 
 sudo ufw enable
 sudo ufw status verbose
-\`\`\`
+```
 
 Replace YOUR_LAN_CIDR with your actual trusted network range. Do not blindly copy example network addresses into a live firewall.
 
@@ -255,7 +255,7 @@ My preferred architecture uses a capable router, host firewall rules, and Cloudf
 
 ### Network architecture
 
-\`\`\`mermaid
+```mermaid
 flowchart TB
     WAN((Internet))
     CF[Cloudflare Network]
@@ -271,7 +271,7 @@ flowchart TB
     ROUTER --> PC
     ROUTER --> SERVER
     SERVER --> SERVICES
-\`\`\`
+```
 
 The router protects the home network. The server firewall limits access to individual services. Cloudflare Tunnel provides a controlled outbound path for the specific remote services I choose to make available.
 
@@ -407,7 +407,7 @@ Start with a small model, a short context and a measured workload. Watch memory 
 
 A reliable AI development process is a repeatable loop—not a single prompt.
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     A[Define the actual requirement] --> B[Inspect repository and existing behavior]
     B --> C[Read project instructions and architecture]
@@ -420,7 +420,7 @@ flowchart TD
     G -- Yes --> I[Review the diff and side effects]
     I --> J[Commit a verified change]
     J --> K[Document important decisions]
-\`\`\`
+```
 
 ### The practical rules
 
@@ -483,6 +483,14 @@ Explore the available projects and source code:
 - [Project showcase and videos](https://xconflictionx.cc/videos/)
 - [Developer website](https://xconflictionx.cc/)
 
+### Project setup guides
+
+Start from a clean computer and follow the complete installation walkthroughs:
+
+- [xBackup — Windows, Linux/xServer and Google Drive](https://github.com/xCONFLiCTiONx/xBackup/blob/main/Guide.md)
+- [xPrivacyGuard — Windows, Android, Chrome and optional xServer filters](https://github.com/xCONFLiCTiONx/xPrivacyGuard/blob/main/Guide.md)
+- [xEmulator — Windows Android gaming environment](https://github.com/xCONFLiCTiONx/xEmulator/blob/main/Guide.md)
+
 ---
 
 ## Getting started
@@ -544,7 +552,7 @@ Download it from the official website and verify the thumbprint before importing
 
 Run PowerShell as Administrator:
 
-\`\`\`powershell
+```powershell
 $certPath = "$env:TEMP\xCONFLiCTiONx.cer"
 Invoke-WebRequest -Uri "https://xconflictionx.cc/certs/xCONFLiCTiONx.cer" -OutFile $certPath
 
@@ -558,14 +566,14 @@ if ($actual -ne $expected) {
 
 Import-Certificate -FilePath $certPath -CertStoreLocation "Cert:\LocalMachine\Root"
 Import-Certificate -FilePath $certPath -CertStoreLocation "Cert:\LocalMachine\TrustedPublisher"
-\`\`\`
+```
 
 You can inspect a downloaded installer's signature in PowerShell:
 
-\`\`\`powershell
+```powershell
 Get-AuthenticodeSignature "C:\Path\To\Installer.exe" |
     Format-List Status, StatusMessage, SignerCertificate
-\`\`\`
+```
 
 A valid signature helps verify the publisher and whether the signed file has been modified. Installing a certificate does not prove that an application is safe, and it does not guarantee that Windows SmartScreen reputation checks or every Defender warning will disappear.
 
